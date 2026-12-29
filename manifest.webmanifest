@@ -1,0 +1,9 @@
+{
+  "name": "DCMP TODA Management System",
+  "short_name": "DCMP TODA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#173b35",
+  "description": "Offline-first DCMP TODA admin system"
+}
