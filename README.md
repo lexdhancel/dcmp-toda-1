@@ -1,27 +1,25 @@
-# DCMP TODA Mobile-first Admin App · V3
+# DCMP TODA · V4 Android Edition
 
-Android-first Progressive Web App (PWA), designed for Chrome on Android and installable to the Home Screen.
+A mobile-first Progressive Web App for the DCMP TODA admin workflow.
 
-## UI inspiration / open-source references
-- Volt Bootstrap 5 Dashboard: https://github.com/themesberg/volt-bootstrap-5-dashboard (MIT)
-- AdminKit: https://github.com/themezoz/admin-adminkit (check repository license before reusing code/assets)
-- Gentelella: https://github.com/colorlibhq/gentelella (MIT)
+## V4 changes
+- Android-first five-item bottom navigation: Home, Members, Dispatch, Funds, More.
+- Units & Franchise, Violations, and Documents are grouped under More.
+- Larger touch targets, compact cards, safe-area spacing, and mobile-friendly record cards/forms.
+- Updated service worker cache version and network-first refresh for app shell files to reduce stale-version issues.
+- Keeps the existing IndexedDB database name (`dcmp-toda-v2`) and local PIN key (`dcmp_v2_pin`) so V3 records and PIN remain on the same browser profile.
 
-This project uses a custom lightweight HTML/CSS interface inspired by common dashboard patterns; it does not bundle those templates.
+## Deploy to GitHub Pages
+1. Make a backup from the current app before replacing files.
+2. Extract this ZIP.
+3. Upload the five files inside `dcmp_toda_v3` to the **root** of your existing GitHub repository, replacing the old files: `index.html`, `app.js`, `manifest.webmanifest`, `sw.js`, and `README.md`.
+4. Commit changes to the `main` branch. GitHub Pages will redeploy automatically.
+5. Open the app in a regular browser tab and refresh. If the old layout remains, close the tab and reopen the URL; the V4 service worker uses a new cache name.
 
-## GitHub Pages deployment
-1. Create a public repository named `dcmp-toda`.
-2. Upload all five files in this folder to the repository root.
-3. Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
-4. Open the Pages URL in Chrome on Android. Chrome menu → Add to Home screen / Install app.
-
-## Data and safety
-- Keeps the same local IndexedDB database name as V2, so existing V2 records on the same browser profile should remain available.
-- Works offline after first successful load and service-worker installation.
-- Records remain in that browser/device. No cloud database, secure multi-user authentication, or cross-device sync yet.
-- PIN gate is not encryption. Do not enter actual sensitive member or financial records into a public prototype.
-- Export JSON backups regularly.
-- A–E generator creates group schedule headers only, not individual driver assignments. Confirm the official coding calendar before operational use.
-
-## Modules
-Dashboard, Members (Operator / Driver / both), Units & Franchise, Dispatch, Fund Ledgers (Butaw, Damayan, Boundary, General Fund), Violations, Documents, backup/restore.
+## Data compatibility and safety
+- V4 intentionally retains the V3 IndexedDB database name and object store. Existing records should remain on the same browser profile/device.
+- Do not clear site data or uninstall/clear browser storage before exporting a JSON backup.
+- Data remains local to the browser/device. There is no cloud database, multi-device sync, or server-side authentication.
+- The PIN is only a basic app lock, not encryption. Do not use this prototype for confidential production records.
+- Import adds records; it does not deduplicate them. Export a backup first.
+- The A–E generator still creates five group schedule headers only, not individual driver assignments. Confirm the official coding calendar before operational use.

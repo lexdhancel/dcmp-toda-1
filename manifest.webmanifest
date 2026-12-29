@@ -1,9 +1,11 @@
 {
-  "name": "DCMP TODA Management System",
+  "name": "DCMP TODA Admin App",
   "short_name": "DCMP TODA",
+  "description": "DCMP TODA mobile-first administration app",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f7f4",
-  "theme_color": "#173b35",
-  "description": "Offline-first DCMP TODA admin system"
+  "theme_color": "#145c45",
+  "orientation": "portrait"
 }
